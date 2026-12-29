@@ -1,112 +1,97 @@
 # Agency Reporting AI
 
-MVP de reporting mensuel en marque blanche pour agences web et marketing.
+[![CI](https://github.com/MaulineYoann/agency-reporting-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/MaulineYoann/agency-reporting-ai/actions/workflows/ci.yml)
 
-L’agence voit ses rapports clients, repère les anomalies, relit un commentaire brouillon, le corrige, puis le valide avant envoi.
+White-label monthly client reporting for web and marketing agencies.
 
-> **Démo honnête :** toutes les données sont fictives. Aucune source réelle, aucune clé API et aucune IA externe ne sont connectées. Le commentaire dit « IA » dans le concept produit est ici un **brouillon simulé généré par règles** à partir des KPI, clairement étiqueté et soumis à validation humaine.
+The agency sees every client report in one place, spots anomalies before the client does, reviews a draft commentary, edits it, and validates it before anything is sent. The point is simple: turn raw marketing numbers into a report a client can actually read, without spending hours rewriting the same explanations every month.
 
-## Écrans
+> **Honest demo:** all data in this MVP is fictional and clearly labelled. No real data source, no API key and no external AI are connected. The "AI commentary" in the product concept is, in this version, a **rule-based simulated draft** generated from the KPIs, and it always requires human validation.
 
-- `/` — dashboard agence : vue d’ensemble, recherche, filtres par statut, tri, rapports récents et anomalies.
-- `/reports/[clientId]` — rapport client : KPI comparés au mois précédent, objectifs, graphique temporel SVG accessible, anomalies expliquées, commentaire brouillon modifiable et validation locale.
-- `/design-system` — documentation vivante des tokens, primitives et patterns utilisés dans le produit.
+## What you can see
+
+- `/` — agency dashboard: portfolio overview, search, status filters, sorting, recent reports and anomalies across fictional clients.
+- `/reports/[clientId]` — client report: KPIs compared with the previous month, objectives and progress, an accessible SVG time chart with a data table, explained anomalies, and an editable commentary draft with local validation.
+- `/design-system` — living documentation of the tokens, primitives and patterns used in the product.
 
 ## Stack
 
-- Next.js App Router
+- Next.js (App Router)
 - React
-- TypeScript strict
+- TypeScript (strict)
 - Tailwind CSS 4
-- Vitest
-- React Testing Library
+- Vitest + React Testing Library
 - ESLint
+- GitHub Actions CI
 
 ## Architecture
 
 ```text
 src/
-  app/                         Routes Next.js
+  app/                         Next.js routes
   design-system/
-    tokens/                    Couleurs, rayons, espacements documentés
-    primitives/                Button, Card, Badge, formulaires, Alert, Table…
+    tokens/                    Documented colours, radii, spacing
+    primitives/                Button, Card, Badge, forms, Alert, Table…
     patterns/                  KpiCard, StatDelta, PageHeader
   features/
     reporting/
-      domain/                  Types, métriques, anomalies, commentaire simulé
-      application/             Cas d’usage de lecture dashboard/rapport
-      infrastructure/          Données fictives de démonstration
-      ui/                      Dashboard, détail rapport, graphique, badges métier
-  lib/                         Formatage fr-FR et utilitaires
-  test/                        Setup Testing Library
+      domain/                  Types, metrics, anomalies, simulated commentary
+      application/             Dashboard/report read use cases
+      infrastructure/          Fictional demo data
+      ui/                      Dashboard, report detail, chart, business badges
+  lib/                         fr-FR formatting and utilities
+  test/                        Testing Library setup
 ```
 
-Le domaine est pur et testable : calcul de variation, progression vers l’objectif, détection d’anomalies et génération du brouillon ne dépendent pas de React.
+The domain layer is pure and testable: KPI variation, objective progress, anomaly detection and draft generation do not depend on React.
 
 ## Design system
 
-Le design system repose sur des variables CSS dans `src/app/globals.css` :
+CSS variables in `src/app/globals.css` define background, surface, ink, accent, success, warning and danger colours, small/medium/large/pill radii, restrained shadows and visible focus states. Primitives expose typed variants, business patterns are reusable, and the `/design-system` page documents components and their states.
 
-- couleurs de fond, surface, encre, accent, succès, attention et danger ;
-- rayons petit, moyen, grand et pilule ;
-- ombres sobres ;
-- focus visibles ;
-- primitives avec variantes typées ;
-- patterns métier réutilisables ;
-- page `/design-system` pour inspecter les composants et leurs états.
+Storybook is not installed yet; the `tokens / primitives / patterns` structure is ready for it.
 
-Storybook n’est pas installé dans ce premier passage, mais la structure `tokens / primitives / patterns` est prête à l’accueillir.
+## Run locally
 
-## Lancer le projet
-
-Prérequis : Node.js 24 ou plus récent.
+Requirement: Node.js 24 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Puis ouvrir `http://localhost:3000`.
+Then open `http://localhost:3000`.
 
 ## Scripts
 
 ```bash
-npm run dev        # serveur de développement
-npm run build      # build de production
-npm run start      # serveur de production après build
-npm run typecheck  # TypeScript strict, sans émission
+npm run dev        # development server
+npm run build      # production build
+npm run start      # production server after build
+npm run typecheck  # strict TypeScript, no emit
 npm run lint       # ESLint
-npm test -- --run  # tests unitaires et d’intégration, mode non interactif
-npm run test:watch # tests en mode watch
+npm test -- --run  # unit and integration tests, non-interactive
+npm run test:watch # tests in watch mode
 ```
 
 ## Tests
 
-Les tests couvrent :
+Coverage includes KPI variation, objective progress, French formatting, spike/sharp-drop/missed-objective detection, honesty of the simulated draft, dashboard rendering and filtering, empty state, and report rendering with anomaly display, commentary editing and validation.
 
-- calcul de variation KPI ;
-- progression vers l’objectif ;
-- formatage français ;
-- détection de pic, baisse forte et objectif manqué ;
-- honnêteté du commentaire brouillon simulé ;
-- affichage et filtrage du dashboard ;
-- état vide ;
-- affichage d’un rapport, anomalie visible, édition du commentaire et validation.
+## Current limits
 
-## Limites actuelles
+- Data is 100% fictional, hardcoded in `src/features/reporting/infrastructure/demo-data.ts`.
+- No Google Analytics, Search Console, Meta, CRM or database connection.
+- No real AI generation: the draft is produced by deterministic rules.
+- Validation is local to the browser; no email, PDF or client link is sent.
+- No authentication, roles, multi-agency support or billing.
+- No deployment configured in this first version.
 
-- Données 100 % fictives, codées dans `src/features/reporting/infrastructure/demo-data.ts`.
-- Aucune connexion Google Analytics, Search Console, Meta, CRM ou base de données.
-- Aucune vraie génération IA : le brouillon est produit par règles déterministes.
-- Validation locale dans le navigateur uniquement ; aucun email, PDF ou lien client n’est envoyé.
-- Pas d’authentification, de rôles, de multi-agence ou de facturation.
-- Pas de déploiement configuré dans ce premier passage.
+## Next steps
 
-## Prochaines étapes possibles
-
-1. Brancher une première source réelle en lecture seule, avec consentement explicite de l’agence.
-2. Ajouter l’authentification et les rôles agence/client.
-3. Générer un lien de rapport partageable et un export PDF.
-4. Remplacer le brouillon par règles par une génération IA supervisée, avec garde-fous : chiffres sourcés, aucune invention, validation humaine obligatoire.
-5. Ajouter Storybook et des tests d’accessibilité automatisés.
-6. Déployer une démo publique avec données fictives clairement étiquetées.
+1. Connect a first real read-only data source, with explicit agency consent.
+2. Add authentication and agency/client roles.
+3. Generate a shareable report link and a PDF export.
+4. Replace the rule-based draft with supervised AI generation, with guardrails: sourced figures, no invention, mandatory human validation.
+5. Add Storybook and automated accessibility tests.
+6. Deploy a public demo with clearly labelled fictional data.
