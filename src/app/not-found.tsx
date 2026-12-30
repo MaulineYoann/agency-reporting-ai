@@ -9,7 +9,7 @@ export default function NotFound() {
       action={
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center rounded-full bg-[var(--color-accent)] px-5 font-bold text-white"
+          className="inline-flex min-h-11 items-center rounded-[var(--radius-md)] bg-[var(--color-accent)] px-5 font-bold text-white transition hover:bg-[var(--color-accent-strong)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
         >
           Retour au dashboard
         </Link>
