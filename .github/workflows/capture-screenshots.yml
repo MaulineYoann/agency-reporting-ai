@@ -8,15 +8,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Capture live demo
+      - name: Capture live demo and update README
         run: |
           mkdir -p docs/screenshots
           google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --window-size=1440,1000 --virtual-time-budget=8000 --screenshot=docs/screenshots/dashboard.png https://agency-reporting-ai.vercel.app/
           google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --window-size=1440,1000 --virtual-time-budget=8000 --screenshot=docs/screenshots/client-report.png https://agency-reporting-ai.vercel.app/reports/atelier-lumiere
-      - name: Commit screenshots
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('README.md')
+          s = p.read_text()
+          block = '\n\n**[Live demo](https://agency-reporting-ai.vercel.app)** — deployed demo with fictional data only.\n\n![Agency Reporting AI dashboard](docs/screenshots/dashboard.png)\n\n![Agency Reporting AI client report](docs/screenshots/client-report.png)'
+          if 'Live demo' not in s:
+              s = s.replace('all fictional data.\n', 'all fictional data.' + block + '\n', 1)
+          s = s.replace('not deployed yet and will be published', 'deployed at https://agency-reporting-ai.vercel.app and published')
+          s = s.replace('- [ ] Deploy the demo and publish', '- [x] Deploy the demo and publish')
+          p.write_text(s)
+          PY
+      - name: Commit screenshots and README
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/screenshots/dashboard.png docs/screenshots/client-report.png
-          git diff --cached --quiet || git commit -m "docs: add live demo screenshots"
+          git add docs/screenshots/dashboard.png docs/screenshots/client-report.png README.md
+          git diff --cached --quiet || git commit -m "docs: add live demo link and screenshots"
           git push
