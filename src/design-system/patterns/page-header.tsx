@@ -12,16 +12,15 @@ export function PageHeader({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-      <div className="max-w-3xl">
-        <p className="flex items-center gap-3 font-mono text-xs font-bold tracking-[0.18em] text-[var(--color-accent-strong)] uppercase">
-          <span aria-hidden="true" className="h-0.5 w-8 bg-[var(--color-accent)]" />
+    <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="max-w-2xl">
+        <p className="text-[13px] font-semibold tracking-[0.08em] text-[var(--color-accent-strong)] uppercase">
           {eyebrow}
         </p>
-        <h1 className="mt-3 text-4xl font-black tracking-[-0.03em] text-balance text-[var(--color-ink)] sm:text-[3.4rem] sm:leading-[1.02]">
+        <h1 className="mt-2 text-[2rem] leading-[1.08] font-semibold tracking-[-0.025em] text-balance text-[var(--color-ink)] sm:text-[2.5rem]">
           {title}
         </h1>
-        <p className="mt-4 max-w-2xl text-lg leading-8 text-[var(--color-muted)]">{description}</p>
+        <p className="mt-3 max-w-xl text-[15px] leading-6 text-[var(--color-muted)]">{description}</p>
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>
