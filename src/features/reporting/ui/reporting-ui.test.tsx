@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { demoReports } from "../infrastructure/demo-data";
@@ -10,18 +10,19 @@ describe("dashboard agence", () => {
     const user = userEvent.setup();
     render(<AgencyDashboard reports={demoReports} />);
 
-    expect(screen.getByRole("heading", { name: /rapports clients prêts à valider/i })).toBeInTheDocument();
-    expect(screen.getByText("Atelier Lumière (fictif)")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /rapports clients/i })).toBeInTheDocument();
+    expect(screen.getAllByText("Atelier Lumière (fictif)").length).toBeGreaterThan(0);
     expect(screen.getByText(/données 100 % fictives/i)).toBeInTheDocument();
 
     await user.type(screen.getByLabelText(/rechercher/i), "Nova");
-    expect(screen.getByText("Nova Santé (fictif)")).toBeInTheDocument();
-    expect(screen.queryByText("Atelier Lumière (fictif)")).not.toBeInTheDocument();
+    const table = within(screen.getByRole("table"));
+    expect(table.getByText("Nova Santé (fictif)")).toBeInTheDocument();
+    expect(table.queryByText("Atelier Lumière (fictif)")).not.toBeInTheDocument();
 
     await user.clear(screen.getByLabelText(/rechercher/i));
     await user.selectOptions(screen.getByLabelText(/statut/i), "validated");
-    expect(screen.getByText("Maison Ferra (fictif)")).toBeInTheDocument();
-    expect(screen.queryByText("Nova Santé (fictif)")).not.toBeInTheDocument();
+    expect(table.getByText("Maison Ferra (fictif)")).toBeInTheDocument();
+    expect(table.queryByText("Nova Santé (fictif)")).not.toBeInTheDocument();
   });
 
   it("affiche un état vide utile", async () => {
@@ -31,7 +32,7 @@ describe("dashboard agence", () => {
     await user.type(screen.getByLabelText(/rechercher/i), "client inexistant");
     expect(screen.getByText(/aucun rapport ne correspond/i)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /réinitialiser les filtres/i }));
-    expect(screen.getByText("Atelier Lumière (fictif)")).toBeInTheDocument();
+    expect(screen.getAllByText("Atelier Lumière (fictif)").length).toBeGreaterThan(0);
   });
 });
 

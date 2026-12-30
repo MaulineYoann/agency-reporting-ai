@@ -38,11 +38,11 @@ export function ReportDetail({ report }: { report: ClientReport }) {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <div>
         <Link
           href="/"
-          className="inline-flex min-h-10 items-center rounded-[var(--radius-sm)] px-3 font-bold text-[var(--color-accent-strong)] transition hover:bg-[var(--color-accent-soft)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
+          className="inline-flex min-h-10 items-center rounded-full px-3 text-sm font-semibold text-[var(--color-accent-strong)] transition hover:bg-[var(--color-accent-soft)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
         >
           ← Retour au dashboard
         </Link>
@@ -66,7 +66,7 @@ export function ReportDetail({ report }: { report: ClientReport }) {
         </Alert>
       ) : null}
 
-      <section aria-label="Indicateurs du rapport" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <section aria-label="Indicateurs du rapport" className="grid overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white shadow-[var(--shadow-sm)] sm:grid-cols-2 xl:grid-cols-4 xl:divide-x xl:divide-[var(--color-border)]">
         {report.kpis.map((kpi) => (
           <KpiCard
             key={kpi.id}
@@ -79,10 +79,10 @@ export function ReportDetail({ report }: { report: ClientReport }) {
         ))}
       </section>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.55fr)_minmax(22rem,0.9fr)]">
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.55fr)_minmax(22rem,0.9fr)]">
         <Card>
           <CardHeader>
-            <h2 className="text-2xl font-black tracking-tight">Tendance sur six mois</h2>
+            <h2 className="text-lg font-semibold tracking-[-0.01em]">Tendance sur six mois</h2>
             <p className="mt-1 leading-7 text-[var(--color-muted)]">
               Sessions et conversions fictives. Le graphique est doublé d’un tableau de valeurs pour rester lisible
               sans la couleur.
@@ -97,7 +97,7 @@ export function ReportDetail({ report }: { report: ClientReport }) {
           <CardHeader>
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 className="text-2xl font-black tracking-tight">Anomalies à expliquer</h2>
+                <h2 className="text-lg font-semibold tracking-[-0.01em]">Anomalies à expliquer</h2>
                 <p className="mt-1 leading-7 text-[var(--color-muted)]">Détection par règles, sans IA externe.</p>
               </div>
               <Badge tone={anomalies.length > 0 ? "warning" : "success"}>{anomalies.length}</Badge>
@@ -122,7 +122,7 @@ export function ReportDetail({ report }: { report: ClientReport }) {
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="font-extrabold tracking-tight">{anomaly.title}</p>
+                      <p className="font-semibold tracking-[-0.01em]">{anomaly.title}</p>
                       <Badge tone={anomaly.severity === "danger" ? "danger" : anomaly.severity === "warning" ? "warning" : "accent"}>
                         {anomaly.severity === "danger" ? "Prioritaire" : anomaly.severity === "warning" ? "À expliquer" : "À vérifier"}
                       </Badge>
@@ -140,7 +140,7 @@ export function ReportDetail({ report }: { report: ClientReport }) {
         <CardHeader>
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-3xl">
-              <h2 className="text-2xl font-black tracking-tight">Commentaire brouillon simulé</h2>
+              <h2 className="text-lg font-semibold tracking-[-0.01em]">Commentaire brouillon simulé</h2>
               <p className="mt-1 leading-7 text-[var(--color-muted)]">
                 Texte produit par des règles à partir des KPI fictifs. Ce n’est pas une vraie IA connectée :
                 l’agence doit corriger, compléter et valider avant tout envoi.
