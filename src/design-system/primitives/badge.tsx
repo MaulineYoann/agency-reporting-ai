@@ -8,7 +8,7 @@ const tones: Record<BadgeTone, string> = {
   success: "bg-[#dcfae6] text-[var(--color-success)]",
   warning: "bg-[#fef0c7] text-[var(--color-warning)]",
   danger: "bg-[#fee4e2] text-[var(--color-danger)]",
-  accent: "bg-[var(--color-accent-soft)] text-[var(--color-accent-strong)]",
+  accent: "bg-[var(--color-accent-soft)] text-[var(--color-accent-strong)] ring-1 ring-inset ring-[var(--color-accent)]/30",
 };
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
@@ -19,11 +19,14 @@ export function Badge({ tone = "neutral", className, ...props }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold tracking-wide",
+        "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-bold tracking-wide",
         tones[tone],
         className,
       )}
       {...props}
-    />
+    >
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
+      {props.children}
+    </span>
   );
 }
