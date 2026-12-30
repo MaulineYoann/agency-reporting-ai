@@ -9,10 +9,12 @@ import { PageHeader } from "@/design-system/patterns/page-header";
 import { colorTokens, radiusTokens, spacingTokens } from "@/design-system/tokens/tokens";
 
 function Section({
+  index,
   title,
   description,
   children,
 }: {
+  index: string;
   title: string;
   description: string;
   children: React.ReactNode;
@@ -20,7 +22,10 @@ function Section({
   return (
     <Card>
       <CardHeader>
-        <h2 className="text-2xl font-black tracking-tight">{title}</h2>
+        <p className="font-mono text-[11px] font-bold tracking-[0.18em] text-[var(--color-accent-strong)]">
+          {index}
+        </p>
+        <h2 className="mt-1 text-2xl font-black tracking-[-0.02em]">{title}</h2>
         <p className="mt-1 leading-7 text-[var(--color-muted)]">{description}</p>
       </CardHeader>
       <CardContent>{children}</CardContent>
@@ -30,7 +35,7 @@ function Section({
 
 export default function DesignSystemPage() {
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <PageHeader
         eyebrow="Design system vivant"
         title="Tokens, primitives et patterns du produit."
@@ -38,7 +43,7 @@ export default function DesignSystemPage() {
         action={<Badge tone="accent">Prêt pour Storybook</Badge>}
       />
 
-      <Section title="Couleurs" description="Palette chaude et lisible, pensée pour des rapports clients calmes et professionnels.">
+      <Section index="01" title="Couleurs" description="Produit clair indigo : fond bleu-gris, surfaces blanches, indigo en signal, ciel en seconde série de données.">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {colorTokens.map((token) => (
             <div key={token.cssVariable} className="rounded-[var(--radius-md)] border border-[var(--color-border)] p-4">
@@ -55,8 +60,8 @@ export default function DesignSystemPage() {
         </div>
       </Section>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Section title="Rayons" description="Coins généreux pour les cartes, pilules pour les actions.">
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Section index="02" title="Rayons" description="Rayons resserrés : cartes nettes, actions rectangulaires, pilule réservée aux badges de statut.">
           <div className="grid grid-cols-2 gap-4">
             {radiusTokens.map((token) => (
               <div key={token.name} className="border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-4" style={{ borderRadius: token.value }}>
@@ -67,7 +72,7 @@ export default function DesignSystemPage() {
           </div>
         </Section>
 
-        <Section title="Espacements" description="Échelle simple en pixels, utilisée via les classes Tailwind du projet.">
+        <Section index="03" title="Espacements" description="Échelle simple en pixels, utilisée via les classes Tailwind du projet.">
           <div className="space-y-3">
             {spacingTokens.map((space) => (
               <div key={space} className="flex items-center gap-4">
@@ -79,10 +84,11 @@ export default function DesignSystemPage() {
         </Section>
       </div>
 
-      <Section title="Typographie" description="Police système, titres très gras et texte courant lisible.">
+      <Section index="04" title="Typographie" description="Titres très gras resserrés, chiffres tabulaires dominants, libellés mono en capitales.">
         <div className="space-y-4">
-          <p className="text-5xl font-black tracking-tight">Rapport mensuel clair</p>
-          <p className="text-3xl font-extrabold tracking-tight">Anomalies à expliquer</p>
+          <p className="text-5xl font-black tracking-[-0.03em]">Rapport mensuel clair</p>
+          <p className="text-3xl font-extrabold tracking-[-0.02em]">Anomalies à expliquer</p>
+          <p className="text-[2.6rem] leading-none font-black tracking-[-0.03em] tabular-nums">48 200 <span className="align-middle font-mono text-[11px] font-bold tracking-[0.14em] text-[var(--color-muted)] uppercase">chiffre KPI</span></p>
           <p className="max-w-3xl text-lg leading-8 text-[var(--color-muted)]">
             Le commentaire brouillon est simulé, modifiable et validé par l’agence avant envoi. Aucun chiffre n’est
             inventé par une IA externe dans ce MVP.
@@ -93,7 +99,7 @@ export default function DesignSystemPage() {
         </div>
       </Section>
 
-      <Section title="Boutons et badges" description="Variantes typées, tailles, états désactivés et focus visibles.">
+      <Section index="05" title="Boutons et badges" description="Variantes typées, tailles, états désactivés et focus visibles.">
         <div className="flex flex-wrap gap-3">
           <Button>Primaire</Button>
           <Button variant="secondary">Secondaire</Button>
@@ -112,8 +118,8 @@ export default function DesignSystemPage() {
         </div>
       </Section>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Section title="Formulaires" description="Champs accessibles avec labels explicites et anneau de focus.">
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Section index="06" title="Formulaires" description="Champs accessibles avec labels explicites et anneau de focus.">
           <div className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="ds-search">Recherche</Label>
@@ -134,7 +140,7 @@ export default function DesignSystemPage() {
           </div>
         </Section>
 
-        <Section title="Retours et états" description="Alertes, état vide et squelette de chargement.">
+        <Section index="07" title="Retours et états" description="Alertes, état vide et squelette de chargement.">
           <div className="space-y-4">
             <Alert tone="info" title="Information">Données fictives de démonstration.</Alert>
             <Alert tone="success" title="Succès">Rapport validé localement.</Alert>
@@ -149,7 +155,7 @@ export default function DesignSystemPage() {
         </Section>
       </div>
 
-      <Section title="Patterns produit" description="Compositions réutilisées dans les écrans métier.">
+      <Section index="08" title="Patterns produit" description="Compositions réutilisées dans les écrans métier.">
         <div className="grid gap-4 md:grid-cols-3">
           <KpiCard label="Sessions" value="48 200" delta={0.233} helper="Exemple fictif, objectif dépassé." />
           <KpiCard label="Conversions" value="1 184" delta={-0.205} helper="Baisse à expliquer avant envoi." />
@@ -164,7 +170,7 @@ export default function DesignSystemPage() {
         </div>
       </Section>
 
-      <Section title="Tableau" description="Table lisible, défilement horizontal sur mobile, en-têtes explicites.">
+      <Section index="09" title="Tableau" description="Table lisible, défilement horizontal sur mobile, en-têtes explicites.">
         <Table aria-label="Exemple de tableau du design system">
           <thead>
             <tr>
