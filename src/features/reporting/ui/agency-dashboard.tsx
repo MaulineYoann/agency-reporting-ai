@@ -60,7 +60,7 @@ export function AgencyDashboard({ reports }: { reports: ClientReport[] }) {
         règles à partir des KPI fictifs, puis l’agence le modifie et le valide.
       </Alert>
 
-      <section aria-label="Indicateurs de l’agence" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section aria-label="Indicateurs de l’agence" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard label="Clients suivis" value={String(reports.length)} delta={0} helper="Portefeuille fictif de démonstration." />
         <KpiCard label="Rapports à valider" value={String(toValidate)} delta={-0.25} helper="Brouillons et rapports en attention." inverseDelta />
         <KpiCard label="Rapports en attention" value={String(attention)} delta={0.5} helper="À relire avant tout envoi client." inverseDelta />
@@ -71,7 +71,7 @@ export function AgencyDashboard({ reports }: { reports: ClientReport[] }) {
         <CardHeader>
           <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
             <div>
-              <h2 className="text-2xl font-black tracking-tight">Rapports de décembre 2026</h2>
+              <h2 className="text-2xl font-black tracking-[-0.02em]">Rapports de décembre 2026</h2>
               <p className="mt-1 text-[var(--color-muted)]">Filtre, trie, puis ouvre un rapport pour relire le brouillon.</p>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
@@ -142,26 +142,26 @@ export function AgencyDashboard({ reports }: { reports: ClientReport[] }) {
               </thead>
               <tbody>
                 {visibleReports.map((report) => (
-                  <tr key={report.id} className="transition hover:bg-[var(--color-surface-muted)]">
+                  <tr key={report.id} className="transition hover:bg-[var(--color-accent-soft)]/40">
                     <Td>
-                      <p className="font-extrabold text-[var(--color-ink)]">{report.clientName}</p>
+                      <p className="font-extrabold tracking-tight text-[var(--color-ink)]">{report.clientName}</p>
                       <p className="mt-1 text-[var(--color-muted)]">{report.sector}</p>
                     </Td>
                     <Td><ReportStatusBadge status={report.status} /></Td>
                     <Td className="max-w-xs leading-6 text-[var(--color-muted)]">{report.summary}</Td>
                     <Td>
-                      <Badge tone={detectAnomalies(report).length > 2 ? "danger" : "warning"}>
+                      <span className="inline-flex min-w-9 items-center justify-center rounded-md bg-[var(--color-surface-muted)] px-2 py-1 text-base font-black tabular-nums text-[var(--color-ink)]">
                         {detectAnomalies(report).length}
-                      </Badge>
+                      </span>
                     </Td>
                     <Td>{report.owner}</Td>
                     <Td className="whitespace-nowrap text-[var(--color-muted)]">{report.updatedAtLabel}</Td>
                     <Td className="text-right">
                       <Link
                         href={`/reports/${report.id}`}
-                        className="inline-flex min-h-10 items-center rounded-full bg-[var(--color-ink)] px-4 font-bold text-white transition hover:bg-[var(--color-accent-strong)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-4 font-bold text-white transition hover:bg-[var(--color-accent-strong)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
                       >
-                        Ouvrir
+                        Ouvrir <span aria-hidden="true">→</span>
                       </Link>
                     </Td>
                   </tr>

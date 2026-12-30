@@ -42,7 +42,7 @@ export function ReportDetail({ report }: { report: ClientReport }) {
       <div>
         <Link
           href="/"
-          className="inline-flex min-h-10 items-center rounded-full px-3 font-bold text-[var(--color-accent-strong)] transition hover:bg-[var(--color-accent-soft)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
+          className="inline-flex min-h-10 items-center rounded-[var(--radius-sm)] px-3 font-bold text-[var(--color-accent-strong)] transition hover:bg-[var(--color-accent-soft)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
         >
           ← Retour au dashboard
         </Link>
@@ -66,7 +66,7 @@ export function ReportDetail({ report }: { report: ClientReport }) {
         </Alert>
       ) : null}
 
-      <section aria-label="Indicateurs du rapport" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section aria-label="Indicateurs du rapport" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {report.kpis.map((kpi) => (
           <KpiCard
             key={kpi.id}
@@ -79,7 +79,7 @@ export function ReportDetail({ report }: { report: ClientReport }) {
         ))}
       </section>
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.55fr)_minmax(22rem,0.9fr)]">
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.55fr)_minmax(22rem,0.9fr)]">
         <Card>
           <CardHeader>
             <h2 className="text-2xl font-black tracking-tight">Tendance sur six mois</h2>
@@ -113,10 +113,16 @@ export function ReportDetail({ report }: { report: ClientReport }) {
                 {anomalies.map((anomaly) => (
                   <li
                     key={anomaly.id}
-                    className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-4"
+                    className={`rounded-[var(--radius-md)] border border-l-4 border-[var(--color-border)] bg-[var(--color-surface)] p-4 ${
+                      anomaly.severity === "danger"
+                        ? "border-l-[var(--color-danger)]"
+                        : anomaly.severity === "warning"
+                          ? "border-l-[var(--color-warning)]"
+                          : "border-l-[var(--color-accent)]"
+                    }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="font-extrabold">{anomaly.title}</p>
+                      <p className="font-extrabold tracking-tight">{anomaly.title}</p>
                       <Badge tone={anomaly.severity === "danger" ? "danger" : anomaly.severity === "warning" ? "warning" : "accent"}>
                         {anomaly.severity === "danger" ? "Prioritaire" : anomaly.severity === "warning" ? "À expliquer" : "À vérifier"}
                       </Badge>

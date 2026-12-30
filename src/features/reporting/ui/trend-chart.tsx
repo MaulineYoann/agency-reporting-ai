@@ -29,7 +29,7 @@ export function TrendChart({ series }: { series: TimePoint[] }) {
           <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-accent)]" /> Sessions
         </span>
         <span className="inline-flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#e76f51]" /> Conversions
+          <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-sky)]" /> Conversions
         </span>
       </div>
       <svg
@@ -46,28 +46,28 @@ export function TrendChart({ series }: { series: TimePoint[] }) {
           const y = padding.top + innerHeight - ratio * innerHeight;
           return (
             <g key={ratio}>
-              <line x1={padding.left} x2={width - padding.right} y1={y} y2={y} stroke="#e4e0d5" />
-              <text x={padding.left - 10} y={y + 4} textAnchor="end" fontSize="12" fill="#5d687c">
+              <line x1={padding.left} x2={width - padding.right} y1={y} y2={y} stroke="#dde1ec" />
+              <text x={padding.left - 10} y={y + 4} textAnchor="end" fontSize="12" fill="#5b6070">
                 {formatNumber(Math.round(maxSessions * ratio))}
               </text>
             </g>
           );
         })}
-        <path d={areaPath} fill="#0f766e" opacity="0.1" />
-        <path d={sessionsPath} fill="none" stroke="#0f766e" strokeWidth="4" strokeLinecap="round" />
-        <path d={conversionsPath} fill="none" stroke="#e76f51" strokeWidth="4" strokeLinecap="round" />
+        <path d={areaPath} fill="#5856e8" opacity="0.08" />
+        <path d={sessionsPath} fill="none" stroke="#5856e8" strokeWidth="3.5" strokeLinecap="round" />
+        <path d={conversionsPath} fill="none" stroke="#0ea5e9" strokeWidth="3.5" strokeLinecap="round" />
         {series.map((point, index) => (
           <g key={point.label}>
-            <circle cx={x(index)} cy={ySessions(point.sessions)} r="5" fill="#ffffff" stroke="#0f766e" strokeWidth="3" />
-            <circle cx={x(index)} cy={yConversions(point.conversions)} r="5" fill="#ffffff" stroke="#e76f51" strokeWidth="3" />
-            <text x={x(index)} y={height - 14} textAnchor="middle" fontSize="13" fontWeight="700" fill="#5d687c">
+            <circle cx={x(index)} cy={ySessions(point.sessions)} r="5" fill="#ffffff" stroke="#5856e8" strokeWidth="3" />
+            <circle cx={x(index)} cy={yConversions(point.conversions)} r="5" fill="#ffffff" stroke="#0ea5e9" strokeWidth="3" />
+            <text x={x(index)} y={height - 14} textAnchor="middle" fontSize="13" fontWeight="700" fill="#5b6070">
               {point.label}
             </text>
           </g>
         ))}
       </svg>
       <details className="mt-3 text-sm text-[var(--color-muted)]">
-        <summary className="cursor-pointer font-bold text-[var(--color-accent-strong)]">
+        <summary className="cursor-pointer rounded-sm font-bold text-[var(--color-accent-strong)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]">
           Voir les valeurs du graphique
         </summary>
         <div className="mt-3 overflow-x-auto">
