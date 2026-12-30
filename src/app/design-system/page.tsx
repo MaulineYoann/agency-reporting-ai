@@ -25,7 +25,7 @@ function Section({
         <p className="font-mono text-[11px] font-bold tracking-[0.18em] text-[var(--color-accent-strong)]">
           {index}
         </p>
-        <h2 className="mt-1 text-2xl font-black tracking-[-0.02em]">{title}</h2>
+        <h2 className="mt-1 text-lg font-semibold tracking-[-0.01em]">{title}</h2>
         <p className="mt-1 leading-7 text-[var(--color-muted)]">{description}</p>
       </CardHeader>
       <CardContent>{children}</CardContent>
@@ -38,8 +38,8 @@ export default function DesignSystemPage() {
     <div className="space-y-6">
       <PageHeader
         eyebrow="Design system vivant"
-        title="Tokens, primitives et patterns du produit."
-        description="Cette page documente les fondations utilisées dans le dashboard et les rapports : couleurs, rayons, espacements, boutons, formulaires, alertes, tableaux et cartes KPI."
+        title="Design system"
+        description="Fondations du produit : couleurs, typographie, composants et patterns utilisés dans le dashboard et les rapports."
         action={<Badge tone="accent">Prêt pour Storybook</Badge>}
       />
 
@@ -52,7 +52,7 @@ export default function DesignSystemPage() {
                 style={{ backgroundColor: token.value }}
                 aria-hidden="true"
               />
-              <p className="mt-3 font-extrabold">{token.name}</p>
+              <p className="mt-3 font-semibold">{token.name}</p>
               <p className="text-sm text-[var(--color-muted)]">{token.value}</p>
               <code className="text-xs text-[var(--color-muted)]">{token.cssVariable}</code>
             </div>
@@ -61,11 +61,11 @@ export default function DesignSystemPage() {
       </Section>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Section index="02" title="Rayons" description="Rayons resserrés : cartes nettes, actions rectangulaires, pilule réservée aux badges de statut.">
+        <Section index="02" title="Rayons" description="Rayons doux et cohérents : cartes arrondies, actions en pilule, badges de statut discrets.">
           <div className="grid grid-cols-2 gap-4">
             {radiusTokens.map((token) => (
               <div key={token.name} className="border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-4" style={{ borderRadius: token.value }}>
-                <p className="font-extrabold">{token.name}</p>
+                <p className="font-semibold">{token.name}</p>
                 <p className="text-sm text-[var(--color-muted)]">{token.value}</p>
               </div>
             ))}
@@ -84,11 +84,11 @@ export default function DesignSystemPage() {
         </Section>
       </div>
 
-      <Section index="04" title="Typographie" description="Titres très gras resserrés, chiffres tabulaires dominants, libellés mono en capitales.">
+      <Section index="04" title="Typographie" description="Titres courts et semibold, chiffres tabulaires, texte secondaire lisible.">
         <div className="space-y-4">
-          <p className="text-5xl font-black tracking-[-0.03em]">Rapport mensuel clair</p>
-          <p className="text-3xl font-extrabold tracking-[-0.02em]">Anomalies à expliquer</p>
-          <p className="text-[2.6rem] leading-none font-black tracking-[-0.03em] tabular-nums">48 200 <span className="align-middle font-mono text-[11px] font-bold tracking-[0.14em] text-[var(--color-muted)] uppercase">chiffre KPI</span></p>
+          <p className="text-4xl font-semibold tracking-[-0.025em]">Rapport mensuel clair</p>
+          <p className="text-2xl font-semibold tracking-[-0.02em]">Anomalies à expliquer</p>
+          <p className="text-[2rem] leading-none font-semibold tracking-[-0.03em] tabular-nums">48 200 <span className="align-middle font-mono text-[11px] font-bold tracking-[0.14em] text-[var(--color-muted)] uppercase">chiffre KPI</span></p>
           <p className="max-w-3xl text-lg leading-8 text-[var(--color-muted)]">
             Le commentaire brouillon est simulé, modifiable et validé par l’agence avant envoi. Aucun chiffre n’est
             inventé par une IA externe dans ce MVP.
@@ -156,7 +156,7 @@ export default function DesignSystemPage() {
       </div>
 
       <Section index="08" title="Patterns produit" description="Compositions réutilisées dans les écrans métier.">
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white md:grid-cols-3 md:divide-x md:divide-[var(--color-border)]">
           <KpiCard label="Sessions" value="48 200" delta={0.233} helper="Exemple fictif, objectif dépassé." />
           <KpiCard label="Conversions" value="1 184" delta={-0.205} helper="Baisse à expliquer avant envoi." />
           <KpiCard label="Coût d’acquisition" value="42 €" delta={0.235} helper="Plus bas = meilleur." inverseDelta />
@@ -181,12 +181,12 @@ export default function DesignSystemPage() {
           </thead>
           <tbody>
             <tr>
-              <Td className="font-extrabold">Atelier Lumière (fictif)</Td>
+              <Td className="font-semibold">Atelier Lumière (fictif)</Td>
               <Td><Badge tone="warning">Attention</Badge></Td>
               <Td>Conversion en baisse malgré le trafic.</Td>
             </tr>
             <tr>
-              <Td className="font-extrabold">Maison Ferra (fictif)</Td>
+              <Td className="font-semibold">Maison Ferra (fictif)</Td>
               <Td><Badge tone="success">Validé</Badge></Td>
               <Td>Objectifs atteints.</Td>
             </tr>
