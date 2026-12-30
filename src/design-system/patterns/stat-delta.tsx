@@ -17,7 +17,7 @@ export function StatDelta({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 text-sm font-extrabold",
+        "inline-flex items-center gap-1 rounded-md bg-[var(--color-surface-muted)] px-2 py-1 text-sm font-extrabold tabular-nums",
         isPositive && "text-[var(--color-success)]",
         isNegative && "text-[var(--color-danger)]",
         !isPositive && !isNegative && "text-[var(--color-muted)]",

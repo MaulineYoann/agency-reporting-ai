@@ -15,13 +15,19 @@ export function KpiCard({
   inverseDelta?: boolean;
 }) {
   return (
-    <Card className="p-5">
-      <p className="text-sm font-bold text-[var(--color-muted)]">{label}</p>
-      <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
-        <p className="text-3xl font-black tracking-tight text-[var(--color-ink)]">{value}</p>
+    <Card className="relative overflow-hidden p-5 before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-[var(--color-accent)]">
+      <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-[var(--color-muted)] uppercase">
+        {label}
+      </p>
+      <div className="mt-3 flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
+        <p className="text-[2.6rem] leading-none font-black tracking-[-0.03em] text-[var(--color-ink)] tabular-nums">
+          {value}
+        </p>
         <StatDelta value={delta} inverse={inverseDelta} />
       </div>
-      <p className="mt-3 text-sm leading-6 text-[var(--color-muted)]">{helper}</p>
+      <p className="mt-3 border-t border-[var(--color-border)] pt-3 text-sm leading-6 text-[var(--color-muted)]">
+        {helper}
+      </p>
     </Card>
   );
 }
