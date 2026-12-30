@@ -100,4 +100,3 @@ Coverage includes KPI variation, objective progress, French formatting, spike/sh
 3. Generate a shareable report link and a PDF export.
 4. Replace the rule-based draft with supervised AI generation, with guardrails: sourced figures, no invention, mandatory human validation.
 5. Add Storybook and automated accessibility tests.
-6. Deploy a public demo with clearly labelled fictional data.
